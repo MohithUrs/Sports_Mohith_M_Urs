@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportsZone</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo-section">
+            <div class="logo">S</div>
+            <div class="app-name">SportsZone</div>
+            <img src="logo.jpg" alt="Logo" class="header-logo">
+        </div>
+        <div class="nav-links">
+            <span class="user-info" id="userInfo"></span>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="options-container" id="sportSelection">
+            <div class="option-card" onclick="location.href='cricket.html'">
+                <h3>CRICKET</h3>
+            </div>
+            <div class="option-card" onclick="location.href='football.html'">
+                <h3>FOOTBALL</h3>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check authentication
+        window.addEventListener('load', () => {
+            const currentUser = sessionStorage.getItem('currentUser');
+            const userRole = sessionStorage.getItem('userRole');
+
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Display user info
+            const roleLabel = userRole === 'admin' ? '👨‍💼 Admin' : '👤 User';
+            document.getElementById('userInfo').innerHTML = `
+                <span style="color: white; margin-right: 15px; font-weight: 600;">
+                    ${roleLabel}: ${currentUser}
+                </span>
+            `;
+        });
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
